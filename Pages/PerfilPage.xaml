@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="PIMStreaming.Pages.PerfilPage"
+    Title="Perfil">
+
+    <StackLayout Padding="20" VerticalOptions="Center">
+        <Label Text="Perfil" HorizontalOptions="Center" FontSize="24" />
+        <Button Text="Sair" Clicked="OnSairClicked" />
+        <Button Text="Compartilhar logs" Clicked="OnShareLogsClicked" />
+        <Button Text="Enviar logs (upload)" Clicked="OnUploadLogsClicked" />
+        <Button Text="Configurar nível de log" Clicked="OnConfigureLogLevelClicked" />
+        <Button Text="Histórico de uploads" Clicked="OnUploadsClicked" />
+    </StackLayout>
+
+</ContentPage>

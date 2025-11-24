@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PIMStreaming.Pages.ExplorarPage"
+             Title="Explorar">
+  <VerticalStackLayout Padding="12">
+    <HorizontalStackLayout>
+      <Entry x:Name="BuscaEntry" Placeholder="Buscar" />
+      <Button Text="Buscar" Clicked="OnBuscarClicked" />
+    </HorizontalStackLayout>
+    <ActivityIndicator x:Name="Loading" IsRunning="False" IsVisible="False" />
+    <CollectionView x:Name="ConteudosView">
+      <CollectionView.ItemTemplate>
+        <DataTemplate>
+          <VerticalStackLayout Padding="8">
+            <Label Text="{Binding Titulo}" FontAttributes="Bold" />
+            <Label Text="{Binding Criador.Nome}" />
+            <Label Text="{Binding Tipo}" />
+            <HorizontalStackLayout>
+              <Button Text="Curtir" Command="{Binding Source={x:Reference ConteudosView}, Path=BindingContext.LikeCommand}" CommandParameter="{Binding}" />
+              <Button Text="Comentar" Command="{Binding Source={x:Reference ConteudosView}, Path=BindingContext.CommentCommand}" CommandParameter="{Binding}" />
+            </HorizontalStackLayout>
+          </VerticalStackLayout>
+        </DataTemplate>
+      </CollectionView.ItemTemplate>
+    </CollectionView>
+  </VerticalStackLayout>
+</ContentPage>

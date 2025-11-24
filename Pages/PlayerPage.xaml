@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PIMStreaming.Pages.PlayerPage"
+             Title="Player">
+
+    <StackLayout Padding="20" Spacing="15">
+        <Label x:Name="TitleLabel" Text="Título" FontSize="18" HorizontalOptions="Center" />
+        <Image x:Name="Artwork" HeightRequest="200" WidthRequest="200" HorizontalOptions="Center" />
+        <Label x:Name="PositionLabel" Text="00:00 / 00:00" HorizontalOptions="Center" />
+        <Slider x:Name="PositionSlider" Minimum="0" Maximum="1" />
+        <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="20">
+            <Button x:Name="PlayButton" Text="Play" />
+            <Button x:Name="PauseButton" Text="Pause" />
+            <Button x:Name="StopButton" Text="Stop" />
+        </StackLayout>
+    </StackLayout>
+</ContentPage>

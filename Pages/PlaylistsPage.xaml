@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="PIMStreaming.Pages.PlaylistsPage"
+    Title="Playlists">
+
+    <VerticalStackLayout Padding="12">
+		<Button Text="Nova playlist" Clicked="OnNovaClicked"/>
+		<ActivityIndicator x:Name="Loading" IsRunning="False" IsVisible="False"/>
+		<CollectionView x:Name="PlaylistsView">
+			<CollectionView.ItemTemplate>
+				<DataTemplate>
+					<HorizontalStackLayout Padding="8">
+						<Label Text="{Binding Nome}" HorizontalOptions="StartAndExpand"/>
+						<Button Text="Renomear" Command="{Binding Source={x:Reference PlaylistsView}, Path=BindingContext.RenameCommand}" CommandParameter="{Binding}" />
+						<Button Text="Excluir" Command="{Binding Source={x:Reference PlaylistsView}, Path=BindingContext.DeleteCommand}" CommandParameter="{Binding}" />
+					</HorizontalStackLayout>
+				</DataTemplate>
+			</CollectionView.ItemTemplate>
+		</CollectionView>
+	</VerticalStackLayout>
+
+</ContentPage>
